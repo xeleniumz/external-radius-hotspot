@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="expires" content="-1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Uyen-A-WiFi - Log in</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            border: none;
+            border-radius: 1rem;
+            box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: #fff;
+            text-align: center;
+            padding: 2rem 1.5rem 1.5rem;
+        }
+
+        .wifi-icon {
+            width: 56px;
+            height: 56px;
+            margin-bottom: 0.75rem;
+            opacity: 0.95;
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            margin: 0;
+        }
+
+        .brand-tagline {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin: 0.25rem 0 0;
+        }
+
+        .login-body {
+            padding: 1.75rem;
+            background: #fff;
+        }
+
+        .input-group-text {
+            background: #f8f9fa;
+            border-right: none;
+        }
+
+        .form-control {
+            border-left: none;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            border-color: #ced4da;
+        }
+
+        .input-group:focus-within .input-group-text,
+        .input-group:focus-within .form-control {
+            border-color: #7c3aed;
+        }
+
+        .btn-connect {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border: none;
+            font-weight: 600;
+            padding: 0.75rem;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-connect:hover,
+        .btn-connect:focus {
+            background: linear-gradient(135deg, #4338ca, #6d28d9);
+            transform: translateY(-1px);
+            box-shadow: 0 0.5rem 1rem rgba(79, 70, 229, 0.35);
+        }
+
+        .footer-text {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #adb5bd;
+            margin: 1rem 0 0;
+        }
+    </style>
+</head>
+
+<script src="bootstrap/js/jquery.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $.getJSON("config.json?_=" + Date.now())
+            .done(function (data) {
+                applyConfig(data);
+            });
+
+        $("#username").focus();
+        const username = "$(username)";
+        if (username.includes("@")) {
+            $("#username").val(username.split("@")[0]);
+        }
+    });
+</script>
+
+<body>
+
+
+    <form name="sendin" action="$(link-login-only)" method="post" style="display:none">
+        <input type="hidden" name="username" />
+        <input type="hidden" name="password" />
+        <input type="hidden" name="dst" value="$(link-orig)" />
+        <input type="hidden" name="popup" value="true" />
+    </form>
+
+    <script src="/md5.js"></script>
+    <script>
+        var config = {
+            nas: "",
+            location: ""
+        };
+
+        function applyConfig(data) {
+            if (data.nas) config.nas = data.nas;
+            if (data.location) config.location = data.location;
+            document.getElementById("location-name").textContent = config.location;
+            document.title = config.location + " - Log in";
+        }
+
+        function doLogin() {
+            const username = document.login.username.value.trim() + config.nas;
+            document.sendin.username.value = username;
+            document.sendin.password.value = document.login.password.value.trim();
+            document.sendin.submit();
+            return false;
+        }
+    </script>
+
+
+    <div class="card login-card">
+        <div class="login-header">
+            <svg class="wifi-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12 3C7.95 3 4.21 4.34 1.2 6.6l1.64 1.63C5.27 5.88 8.5 4.75 12 4.75s6.73 1.13 9.16 3.48L22.8 6.6C19.79 4.34 16.05 3 12 3zm0 4.5c-2.83 0-5.43.96-7.5 2.57l1.64 1.63C7.76 9.74 9.8 9 12 9s4.24.74 5.86 2.7l1.64-1.63C17.43 8.46 14.83 7.5 12 7.5zm0 4.5c-1.52 0-2.93.52-4.05 1.4l1.64 1.63C10.13 14.37 11.03 14 12 14s1.87.37 2.41 1.03l1.64-1.63C14.93 12.52 13.52 12 12 12zm0 4.5c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z" />
+            </svg>
+            <h1 class="brand-name" id="location-name">Uyen-A-WiFi</h1>
+            <p class="brand-tagline">Internet Hotspot</p>
+        </div>
+
+        <div class="login-body">
+            $(if error == "")
+            <div class="alert alert-info text-center mb-4" role="alert">
+                Please log in
+                $(if trial == 'yes')<br><a href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)"
+                    class="alert-link">Free trial available — click here</a>.$(endif)
+            </div>
+            $(endif)
+
+            $(if error)
+            <div class="alert alert-danger text-center mb-4" role="alert">
+                $(error)
+            </div>
+            $(endif)
+
+            <form name="login" id="loginFrm" action="$(link-login-only)" method="post" onSubmit="return doLogin()">
+                <input type="hidden" name="dst" value="$(link-orig)" />
+                <input type="hidden" name="popup" value="true" />
+
+                <div class="mb-3">
+                    <label for="username" class="form-label fw-semibold">Username</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <img src="img/user.svg" alt="" width="18" height="18" />
+                        </span>
+                        <input id="username" name="username" type="text" class="form-control" value="$(username)"
+                            placeholder="Enter your username" autocomplete="username" />
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="password" class="form-label fw-semibold">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <img src="img/password.svg" alt="" width="18" height="18" />
+                        </span>
+                        <input id="password" name="password" type="password" class="form-control"
+                            placeholder="Enter your password" autocomplete="current-password" />
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-connect w-100">Connect</button>
+            </form>
+
+            <p class="footer-text">Powered by MikroTik RouterOS</p>
+        </div>
+    </div>
+
+
+    <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
